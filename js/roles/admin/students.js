@@ -347,7 +347,7 @@ export function renderManageStudents() {
         const st = MOCK_STUDENTS_POOL[idx];
         const warning = studentsFromDb && st.simulated ? '\n(ข้อมูลจำลอง)'
             : studentsFromDb
-            ? `\nข้อมูลจะถูกลบออกจากฐานข้อมูลจริง รวมถึงเกรด การลงทะเบียน คำร้อง และใบตรวจสอบจบของนักศึกษาคนนี้ (ย้อนกลับไม่ได้)` : '';
+                ? `\nข้อมูลจะถูกลบออกจากฐานข้อมูลจริง รวมถึงเกรด การลงทะเบียน คำร้อง และใบตรวจสอบจบของนักศึกษาคนนี้ (ย้อนกลับไม่ได้)` : '';
         if (!await confirmDialog(`ต้องการลบ "${st.nameTh}" (${st.studentId}) หรือไม่?${warning}`)) return;
         if (studentsFromDb) {
             try {
@@ -538,10 +538,10 @@ function openStudentModal(mode, idx) {
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
     const crudModal = document.getElementById('crudModal');
-    
+
     const s = mode === 'edit' ? MOCK_STUDENTS_POOL[idx] : {};
     const advisorOpts = MOCK_ADVISORS.map(a => `<option value="${a.id}" ${s.advisor === a.id ? 'selected' : ''}>${esc(a.nameTh)}</option>`).join('');
-    
+
     const currentCareer = s.careerPath || '';
     const isStandardCareer = STANDARD_CAREERS.some(c => c.id === currentCareer || c.name === currentCareer);
     const selectedCareerId = isStandardCareer ? currentCareer : (currentCareer ? 'other' : '');
@@ -574,8 +574,8 @@ function openStudentModal(mode, idx) {
             <div style="display:flex;gap:6px;align-items:center">
                 <input id="mfSnid" inputmode="numeric" maxlength="13" autocomplete="off" style="flex:1"
                     placeholder="${mode === 'edit'
-                        ? (s.nationalIdMasked ? `ปัจจุบัน ${esc(s.nationalIdMasked)} · เว้นว่าง = ไม่เปลี่ยน` : 'ยังไม่มี · กรอกตัวเลข 13 หลัก')
-                        : 'ตัวเลข 13 หลัก'}">
+                ? (s.nationalIdMasked ? `ปัจจุบัน ${esc(s.nationalIdMasked)} · เว้นว่าง = ไม่เปลี่ยน` : 'ยังไม่มี · กรอกตัวเลข 13 หลัก')
+                : 'ตัวเลข 13 หลัก'}">
                 ${mode === 'edit' && s.nationalIdMasked ? '<button type="button" class="btn btn-sm btn-ghost" id="mfSnidShow">แสดงเลขเต็ม</button>' : ''}
             </div>
             <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">ใช้สร้างรหัสผ่านเริ่มต้น (อักษรแรกชื่อ+นามสกุล ตามด้วยเลขบัตร) · แสดงเต็มเฉพาะผู้ดูแลระบบ${mode === 'edit' ? '' : ' · ไม่ต้องกรอกถ้าเป็นข้อมูลจำลอง'}</div>
@@ -638,11 +638,11 @@ function openStudentModal(mode, idx) {
     careerSelect.addEventListener('change', () => {
         careerCustomWrap.style.display = careerSelect.value === 'other' ? 'block' : 'none';
     });
-    
+
     const saveBtn = document.getElementById('modalSave');
     const newSaveBtn = saveBtn.cloneNode(true);
     saveBtn.parentNode.replaceChild(newSaveBtn, saveBtn);
-    
+
     newSaveBtn.addEventListener('click', async () => {
         const statusVal = document.getElementById('mfSstatus').value;
         const careerSelectVal = document.getElementById('mfScareerSelect').value;
@@ -720,10 +720,10 @@ function openStudentModal(mode, idx) {
         renderAdminDashboard();
         showToast('success', !studentsFromDb ? 'บันทึกข้อมูลนักศึกษาเรียบร้อย (โหมดออฟไลน์ ไม่ได้บันทึกลงฐานข้อมูล)'
             : mode === 'edit' ? 'บันทึกข้อมูลนักศึกษาลงฐานข้อมูลเรียบร้อย'
-            : document.getElementById('mfSsimulated')?.checked ? esc(`เพิ่มนักศึกษาจำลอง ${data.studentId} แล้ว`)
-            : esc(`เพิ่มนักศึกษาแล้ว · ชื่อผู้ใช้ ${data.studentId} รหัสผ่านเริ่มต้น ${createdPassword || "(มีบัญชีอยู่แล้ว)"} (ต้องเปลี่ยนเมื่อเข้าครั้งแรก)`));
+                : document.getElementById('mfSsimulated')?.checked ? esc(`เพิ่มนักศึกษาจำลอง ${data.studentId} แล้ว`)
+                    : esc(`เพิ่มนักศึกษาแล้ว · ชื่อผู้ใช้ ${data.studentId} รหัสผ่านเริ่มต้น ${createdPassword || "(มีบัญชีอยู่แล้ว)"} (ต้องเปลี่ยนเมื่อเข้าครั้งแรก)`));
     });
-    
+
     // Student id (10) and national ID (13): digits only; dashes or spaces pasted from a card are dropped
     [['mfSid', 10], ['mfSnid', 13]].forEach(([id, max]) => {
         document.getElementById(id)?.addEventListener('input', (e) => {

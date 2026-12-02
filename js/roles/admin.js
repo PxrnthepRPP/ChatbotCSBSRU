@@ -113,9 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalCancel = document.getElementById('modalCancel');
 
     const closeModal = () => { crudModal.classList.remove('open'); };
-    if(modalClose) modalClose.addEventListener('click', closeModal);
-    if(modalCancel) modalCancel.addEventListener('click', closeModal);
-    if(crudModal) crudModal.addEventListener('click', (e) => { if (e.target === crudModal) closeModal(); });
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalCancel) modalCancel.addEventListener('click', closeModal);
+    if (crudModal) crudModal.addEventListener('click', (e) => { if (e.target === crudModal) closeModal(); });
 });
 
 /* ============================================================

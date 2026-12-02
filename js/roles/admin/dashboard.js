@@ -60,7 +60,7 @@ export function renderAdminDashboard() {
     const graduated = filteredStudents.filter(s => s.status === 'จบการศึกษา').length;
     const onLeave = filteredStudents.filter(s => s.status === 'พักการศึกษา').length;
     const dismissed = filteredStudents.filter(s => s.status === 'พ้นสภาพ').length;
-    
+
     const advisorsCount = activeBatches.length === allBatches.length
         ? MOCK_ADVISORS.length
         : new Set(filteredStudents.map(s => s.advisor)).size;
@@ -97,14 +97,14 @@ export function renderAdminDashboard() {
             </div>
             <div class="batch-preset-chips" id="adminBatchChips" role="group" aria-label="เลือกรุ่นนักศึกษา">
                 ${allBatches.map(b => {
-                    const count = MOCK_STUDENTS_POOL.filter(s => getBatch(s.studentId) === b).length;
-                    const isActive = adminDashboardSelectedBatches.includes(b);
-                    return `<button type="button" class="batch-chip ${isActive ? 'active' : ''}" data-batch="${b}" aria-pressed="${isActive}">
+        const count = MOCK_STUDENTS_POOL.filter(s => getBatch(s.studentId) === b).length;
+        const isActive = adminDashboardSelectedBatches.includes(b);
+        return `<button type="button" class="batch-chip ${isActive ? 'active' : ''}" data-batch="${b}" aria-pressed="${isActive}">
                         <span class="chip-indicator" aria-hidden="true">${isActive ? '✓' : '＋'}</span>
                         <span class="chip-label">รุ่น ${b}</span>
                         <span class="chip-count">(${count})</span>
                     </button>`;
-                }).join('')}
+    }).join('')}
             </div>
         </div>` : '';
 
@@ -129,13 +129,14 @@ export function renderAdminDashboard() {
                     <div class="stat-label">อาจารย์ที่ปรึกษา${activeBatches.length < allBatches.length ? ' (ประจำรุ่น)' : ''}</div>
                 </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-icon blue">👨‍🎓</div>
+             <div class="stat-card">
+                <div class="stat-icon amber">🎓</div>
                 <div>
-                    <div class="stat-value">${totalStudents}</div>
-                    <div class="stat-label">นักศึกษา${activeBatches.length < allBatches.length ? ' (รุ่นที่เลือก)' : 'ทั้งหมด'}</div>
+                    <div class="stat-value">${graduated}</div>
+                    <div class="stat-label">จบการศึกษา</div>
                 </div>
             </div>
+            
             <div class="stat-card">
                 <div class="stat-icon green">✅</div>
                 <div>
@@ -143,11 +144,11 @@ export function renderAdminDashboard() {
                     <div class="stat-label">กำลังศึกษา</div>
                 </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-icon amber">🎓</div>
+           <div class="stat-card">
+                <div class="stat-icon blue">👨‍🎓</div>
                 <div>
-                    <div class="stat-value">${graduated}</div>
-                    <div class="stat-label">จบการศึกษา</div>
+                    <div class="stat-value">${totalStudents}</div>
+                    <div class="stat-label">นักศึกษา${activeBatches.length < allBatches.length ? ' (รุ่นที่เลือก)' : 'ทั้งหมด'}</div>
                 </div>
             </div>
             ${(onLeave > 0 || dismissed > 0) ? `
